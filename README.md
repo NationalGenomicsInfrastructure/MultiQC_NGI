@@ -63,6 +63,18 @@ MultiQC and this package with the following command:
 pip install multiqc git+https://github.com/ewels/MultiQC_NGI.git
 ```
 
+### Container
+`environment.yml` installs MultiQC, this plugin and `scp` with conda.
+Build a Singularity image from it with Docker:
+
+```
+docker build -t multiqc_ngi .
+singularity build multiqc_ngi.sif docker-daemon://multiqc_ngi:latest
+```
+
+Singularity mounts `$HOME`, so the image finds `~/.ngi_config/statusdb.yaml`
+and the SSH keys in `~/.ssh` used to save reports to a server.
+
 ## Usage
 To use the new templates, specify their name with the `-t` flag in MultiQC:
 

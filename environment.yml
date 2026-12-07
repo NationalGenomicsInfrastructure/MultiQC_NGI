@@ -1,0 +1,19 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bioconda::multiqc=1.35
+  # multiqc's pip metadata requires boto3 and pyarrow, but the bioconda recipe does not ship them:
+  # without them here, pip resolves them itself and breaks the env (boto3 0.0.3, six 1.7.3).
+  - conda-forge::boto3
+  - conda-forge::git
+  - conda-forge::ibmcloudant
+  - conda-forge::openssh
+  - conda-forge::pip
+  - conda-forge::pyarrow
+  - conda-forge::pyyaml
+  - conda-forge::requests
+  - conda-forge::simplejson
+  - pip:
+      # Not on PyPI or bioconda. git is needed: setup.py reads its version from `git describe`.
+      - git+https://github.com/NationalGenomicsInfrastructure/MultiQC_NGI.git@0.9.7
