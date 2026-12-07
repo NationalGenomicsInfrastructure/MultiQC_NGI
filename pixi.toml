@@ -1,0 +1,20 @@
+[workspace]
+channels = ["conda-forge", "bioconda"]
+name = "multiqc_ngi"
+platforms = ["linux-64", "linux-aarch64"]
+version = "0.1.0"
+
+[dependencies]
+multiqc = { version = "1.35.*", channel = "bioconda" }
+boto3 = { version = "1.44.19.*", channel = "conda-forge" }
+git = { version = "2.56.1.*", channel = "conda-forge" }
+ibmcloudant = { version = "0.11.12.*", channel = "conda-forge" }
+openssh = { version = "10.6p2.*", channel = "conda-forge" }
+pip = { version = "26.3.*", channel = "conda-forge" }
+pyarrow = { version = "26.0.1.*", channel = "conda-forge" }
+pyyaml = { version = "6.0.3.*", channel = "conda-forge" }
+requests = { version = "2.34.2.*", channel = "conda-forge" }
+simplejson = { version = "4.3.0.*", channel = "conda-forge" }
+
+[pypi-dependencies]
+multiqc-ngi = { git = "https://github.com/NationalGenomicsInfrastructure/MultiQC_NGI.git", rev = "0.9.7" }

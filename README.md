@@ -64,12 +64,16 @@ pip install multiqc git+https://github.com/ewels/MultiQC_NGI.git
 ```
 
 ### Container
-`environment.yml` installs MultiQC, this plugin and `scp` with conda.
-Build a Singularity image from it with [Wave](https://github.com/seqeralabs/wave-cli):
+`environment.yml` and `pixi.toml` list the same pinned packages: MultiQC, this
+plugin and `scp`. `pixi.lock` locks them for `linux-64` and `linux-aarch64`.
+Build a Singularity image from the lock file:
 
 ```
-wave --conda-file environment.yml --singularity --freeze
+singularity build --fakeroot multiqc_ngi.sif multiqc_ngi.def
 ```
+
+After changing a version, update both `environment.yml` and `pixi.toml`, then
+run `pixi lock`.
 
 Singularity mounts `$HOME`, so the image finds `~/.ngi_config/statusdb.yaml`
 and the SSH keys in `~/.ssh` used to save reports to a server.

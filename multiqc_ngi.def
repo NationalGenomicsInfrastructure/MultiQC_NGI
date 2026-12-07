@@ -1,0 +1,16 @@
+Bootstrap: docker
+From: ghcr.io/prefix-dev/pixi:0.63.2
+
+%files
+    pixi.toml /opt/multiqc_ngi/pixi.toml
+    pixi.lock /opt/multiqc_ngi/pixi.lock
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends ca-certificates git
+    cd /opt/multiqc_ngi
+    pixi install --frozen
+    pixi clean cache --yes
+    apt-get purge -y git && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*
+
+%environment
+    export PATH=/opt/multiqc_ngi/.pixi/envs/default/bin:$PATH
