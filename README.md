@@ -65,11 +65,10 @@ pip install multiqc git+https://github.com/ewels/MultiQC_NGI.git
 
 ### Container
 `environment.yml` installs MultiQC, this plugin and `scp` with conda.
-Build a Singularity image from it with Docker:
+Build a Singularity image from it with [Wave](https://github.com/seqeralabs/wave-cli):
 
 ```
-docker build -t multiqc_ngi .
-singularity build multiqc_ngi.sif docker-daemon://multiqc_ngi:latest
+wave --conda-file environment.yml --singularity --freeze
 ```
 
 Singularity mounts `$HOME`, so the image finds `~/.ngi_config/statusdb.yaml`
