@@ -65,7 +65,7 @@ pip install multiqc git+https://github.com/ewels/MultiQC_NGI.git
 
 ### Container
 `environment.yml` and `pixi.toml` list the same pinned packages: MultiQC, this
-plugin and `scp`. `pixi.lock` locks them for `linux-64` and `linux-aarch64`.
+plugin and `scp`. `pixi.lock` locks them for `linux-64`.
 Build a Singularity image from the lock file:
 
 ```
